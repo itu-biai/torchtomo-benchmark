@@ -3,6 +3,8 @@
 torchtomo against LEAP, torch-radon, ASTRA, TIGRE, and scikit-image. All but
 scikit-image are optional: every script and test here skips what is not installed.
 
+If you use these comparisons or their recorded results, please [cite the TorchTomo paper](../README.md#citation).
+
 | File | What it does |
 | --- | --- |
 | `compare_libraries.py` | torchtomo against LEAP, torch-radon, ASTRA, and TIGRE: PSNR, SSIM, speed, GPU memory, and a figure |

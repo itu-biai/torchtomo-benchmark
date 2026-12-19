@@ -9,6 +9,8 @@ against Thies et al.'s differentiable backprojector, is
 These use torchtomo 0.4.0's pose table (`projector.pose`, `learnable_geometry`).
 Install the pinned release or the matching local checkout.
 
+If you use these experiments or their recorded results, please [cite the TorchTomo paper](../README.md#citation).
+
 | File | What it does |
 | --- | --- |
 | `datasets.py` | HTC 2022 and the FIPS walnut in torchtomo's units, fetched from Zenodo into `data/` on first use |

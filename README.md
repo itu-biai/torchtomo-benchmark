@@ -5,6 +5,12 @@
 [![TorchTomo](https://img.shields.io/badge/TorchTomo-0.5.0-2563eb)](https://github.com/itu-biai/torchtomo)
 [![PyTorch](https://img.shields.io/badge/framework-PyTorch-ee4c2c)](https://pytorch.org/)
 [![Results](https://img.shields.io/badge/results-JSON%20%2B%20figures-16a34a)](libraries/results/0.4.0/README.md)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.22915-b31b1b.svg)](https://arxiv.org/abs/2612.22915)
+
+> **Paper:** [TorchTomo: Differentiable Scan Geometry for CT Self-Calibration and Motion Recovery](https://arxiv.org/abs/2612.22915),
+> arXiv:2612.22915, 2026. This repository holds the scripts and recorded results behind
+> its tables and figures. If you use these benchmarks, scripts, or results, please
+> [cite the paper](#citation).
 
 How does [TorchTomo](https://github.com/itu-biai/torchtomo) compare with other CT
 projectors? How do analytical, iterative, and learned reconstruction methods
@@ -14,7 +20,7 @@ versioned measurements used to answer those questions.
 
 [Results](#recorded-results) · [Setup](#setup) · [Run experiments](#run-experiments) ·
 [Methods](#reconstruction-methods) · [Protocol](#evaluation-and-reproducibility) ·
-[Historical runs](#historical-training-runs)
+[Historical runs](#historical-training-runs) · [Citation](#citation)
 
 ![TorchTomo 0.4.0 reconstruction quality and FBP runtime compared with LEAP, torch-radon, and ASTRA](libraries/results/0.4.0/psnr-speed-comparison.png)
 
@@ -30,7 +36,7 @@ FBP runtime on an RTX 2080 Ti. Each library reconstructs its own sinogram.
 | **3D cone beam and tomosynthesis** | TorchTomo's `ConeBeam` and `BreastTomosynthesis` against ASTRA and LEAP: operator agreement, speed, geometry-gradient cost, SIRT, FBP, and OS-SART on a circular scan and on TCIA VICTRE | [`libraries/`](libraries/README.md#3d-cone-beam-and-breast-tomosynthesis) |
 | **Reconstruction methods** | Ten analytical, iterative, supervised, and self-supervised methods plus validation-tuned FBP on ellipse phantoms or CT slices | [`training/`](training/README.md) |
 | **Geometry calibration** | Centre of rotation on HTC 2022 and FIPS walnut scans; per-view motion and angle errors; classical calibration baselines | [`geometry/`](geometry/README.md) |
-| **Research tables and figures** | Repeated geometry-gradient timings, adjoint diagnostics, paired statistics, and exported tables and figures | [`isbi/`](isbi), [recorded tables](isbi/results/tables/final_tables.md) |
+| **Paper tables and figures** | Every table and figure of the [paper](https://arxiv.org/abs/2612.22915): repeated geometry-gradient timings, adjoint diagnostics, paired statistics, and exported tables and figures | [`isbi/`](isbi/README.md), [recorded tables](isbi/results/tables/final_tables.md) |
 | **Tests** | Cross-library operator consistency and checks on training, metrics, and experiment code | [`tests/`](tests) |
 
 TorchTomo’s own speed, adjoint, and synthetic geometry checks live in the
@@ -227,6 +233,35 @@ figures are documented in [`training/README.md`](training/README.md).
 
 </details>
 
+## Citation
+
+If you use these benchmarks, scripts, or recorded results, or
+[TorchTomo](https://github.com/itu-biai/torchtomo) itself, in a publication,
+please cite:
+
+> M. O. Unal, H. Taşkın, M. Ertas, and I. Yildirim, "TorchTomo: Differentiable
+> Scan Geometry for CT Self-Calibration and Motion Recovery," arXiv:2612.22915, 2026.
+
+```bibtex
+@misc{unal2026torchtomo,
+  title         = {{TorchTomo}: Differentiable Scan Geometry for {CT} Self-Calibration and Motion Recovery},
+  author        = {Unal, Mehmet Ozan and Ta{\c{s}}k{\i}n, Hasan and Ertas, Metin and Yildirim, Isa},
+  year          = {2026},
+  eprint        = {2612.22915},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  doi           = {10.48550/arXiv.2612.22915},
+  url           = {https://arxiv.org/abs/2612.22915}
+}
+```
+
+GitHub's **Cite this repository** button reads the same reference from
+[`CITATION.cff`](CITATION.cff). When you compare against a recorded result, also
+link the result file and state its commit, settings, and software versions.
+Comparison libraries and datasets used here (LEAP, torch-radon, ASTRA, TIGRE,
+HTC 2022, the FIPS walnut, TCIA VICTRE) have their own references; cite them too
+when your work relies on them.
+
 ## Development and attribution
 
 ```bash
@@ -240,8 +275,9 @@ For an issue or a new result, include the command, dependency versions, hardware
 geometry, seeds, and output configuration. Report problems through
 [GitHub issues](https://github.com/itu-biai/torchtomo-benchmark/issues).
 
-Developed alongside TorchTomo by **BIAI Lab**. When referencing results, link the
-specific result file and record its commit, settings, and software versions.
+Developed alongside TorchTomo by **BIAI Lab**. When referencing results,
+[cite the paper](#citation), link the specific result file, and record its
+commit, settings, and software versions.
 TorchTomo’s license is documented in the
 [library repository](https://github.com/itu-biai/torchtomo/blob/main/LICENSE);
 external libraries and datasets retain their own terms.
