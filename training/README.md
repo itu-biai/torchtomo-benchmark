@@ -20,6 +20,8 @@ split them into training, validation, and test images, and compare:
 `--models` picks which networks to train, and `--skip-classical` drops FBP's untrained
 companions, so a quick run need not pay for all ten.
 
+If you use these pipelines or their recorded results, please [cite the TorchTomo paper](../README.md#citation).
+
 It needs only torchtomo, PyTorch, and Matplotlib, and no experiment tracking
 service. Python `logging` writes progress to the console and
 `results/training.log`.
